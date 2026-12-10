@@ -354,7 +354,13 @@ services.forEach(function(item){
   heading.textContent = item.name + " | " + item.hindi;
 
   const button = document.createElement("button");
-  button.type = "button";
+ <label style="display:block;text-align:left;margin:12px 0;">
+  <input type="checkbox" name="aadhaarConsent" required>
+  मैं आधार पहचान सत्यापन के लिए सहमति देता/देती हूँ।
+</label>
+<p style="font-size:13px;color:#65736a;">
+  आधार नंबर या फोटो यहाँ अपलोड न करें। सत्यापन सुरक्षित अधिकृत व्यवस्था से होगा।
+</p> button.type = "button";
   button.textContent = "Book Now";
 
   button.addEventListener("click",function(){
