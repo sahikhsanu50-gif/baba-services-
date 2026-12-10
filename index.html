@@ -411,7 +411,7 @@ function showBookings(){
     const service = document.createElement("p");
     service.textContent = "Service: " + item.service;
 
-    const date = document.createElement("p");
+    const dota = document.createElement("p");
     date.textContent = "Date: " + item.date;
 
     const status = document.createElement("p");
@@ -468,7 +468,41 @@ form.addEventListener("submit",function(event){
       "बुकिंग सेव नहीं हो सकी। कृपया ब्राउज़र की स्टोरेज सेटिंग जाँचें।";
   }
 });
+
 function saveRegistration(formId, storageKey, resultId, extraField) {
+  document.getElementById(formId).addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const data = {
+      name: this.elements.name.value.trim(),
+      mobile: this.elements.mobile.value.trim(),
+      service: extraField ? this.elements.service.value.trim() : "",
+      aadhaarConsent: extraField
+        ? this.elements.aadhaarConsent.checked
+        : false,
+      date: new Date().toLocaleString()
+    };
+
+    try {
+      const registrations = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      registrations.push(data);
+      localStorage.setItem(storageKey, JSON.stringify(registrations));
+
+      document.getElementById(resultId).textContent =
+        "Registration सफल हुआ! आपका विवरण इस डिवाइस में सेव हो गया।";
+
+      this.reset();
+    } catch(error) {
+      document.getElementById(resultId).textContent =
+        "Registration सेव नहीं हो सका।";
+    }
+  });
+}
+
+saveRegistration("customerForm", "baba_customers", "customerResult", false);
+saveRegistration("providerForm", "baba_providers", "providerResult", true);
+showBookings();
+
   document.getElementById(formId).addEventListener("submit", function(event) {
     event.preventDefault();
 
