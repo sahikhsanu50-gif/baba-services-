@@ -270,7 +270,30 @@ footer p{color:#e5c47a}
   <p>Your Home, Our Service.</p>
   <p>© 2026 BABA SERVICES</p>
 </footer>
+<section id="registration" style="padding:30px 15px;background:#f8f5e9;text-align:center;">
+  <h2 style="color:#123c2d;">BABA SERVICES Registration</h2>
 
+  <div style="max-width:450px;margin:20px auto;padding:20px;background:white;border:1px solid #c6a15b;border-radius:12px;">
+    <h3>Customer Registration</h3>
+    <form id="customerForm">
+      <input name="name" placeholder="अपना नाम" required style="width:100%;padding:12px;margin:8px 0;">
+      <input name="mobile" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required style="width:100%;padding:12px;margin:8px 0;">
+      <button type="submit" style="padding:12px 22px;background:#123c2d;color:white;border:0;border-radius:8px;">Register</button>
+    </form>
+    <p id="customerResult"></p>
+  </div>
+
+  <div style="max-width:450px;margin:20px auto;padding:20px;background:white;border:1px solid #c6a15b;border-radius:12px;">
+    <h3>Service Provider Registration</h3>
+    <form id="providerForm">
+      <input name="name" placeholder="अपना नाम" required style="width:100%;padding:12px;margin:8px 0;">
+      <input name="mobile" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर" required style="width:100%;padding:12px;margin:8px 0;">
+      <input name="service" placeholder="आप कौन-सी सर्विस देते हैं?" required style="width:100%;padding:12px;margin:8px 0;">
+      <button type="submit" style="padding:12px 22px;background:#123c2d;color:white;border:0;border-radius:8px;">Register</button>
+    </form>
+    <p id="providerResult"></p>
+  </div>
+</section>
 <script>
 const services = [
   {
@@ -439,7 +462,30 @@ form.addEventListener("submit",function(event){
       "बुकिंग सेव नहीं हो सकी। कृपया ब्राउज़र की स्टोरेज सेटिंग जाँचें।";
   }
 });
+function saveRegistration(formId, storageKey, resultId, extraField) {
+  document.getElementById(formId).addEventListener("submit", function(event) {
+    event.preventDefault();
 
+    const data = {
+      name: this.elements.name.value.trim(),
+      mobile: this.elements.mobile.value.trim(),
+      service: extraField ? this.elements.service.value.trim() : "",
+      date: new Date().toLocaleString()
+    };
+
+    const registrations = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    registrations.push(data);
+    localStorage.setItem(storageKey, JSON.stringify(registrations));
+
+    document.getElementById(resultId).textContent =
+      "Registration सफल हुआ! आपका विवरण इस डिवाइस में सेव हो गया।";
+
+    this.reset();
+  });
+}
+
+saveRegistration("customerForm", "baba_customers", "customerResult", false);
+saveRegistration("providerForm", "baba_providers", "providerResult", true);
 showBookings();
 </script>
 
